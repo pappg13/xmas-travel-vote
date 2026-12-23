@@ -31,7 +31,7 @@
       var shared = t.entries.filter(function (x) { return x.rank === e.rank; }).length > 1;
       return '<li class="' + (e.rank === 1 ? 'first' : '') + '" style="--c:' + o.color + ';--l:' + o.light + ';--w:' + Math.round(e.half / max * 100) + '%">' +
         '<span class="pos">' + e.rank + '.</span>' +
-        '<span class="nm">' + esc(o.name) + (shared ? ' <small>közös hely</small>' : '') + '</span>' +
+        '<span class="nm">' + esc(o.name) + (shared ? ' <small>holtverseny</small>' : '') + '</span>' +
         '<span class="pts">' + fmt(e.points) + ' pont</span><span class="bar"></span></li>';
     }).join('');
 
@@ -39,8 +39,8 @@
     var top = t.entries[0];
     var second = t.entries[1];
     if (second && second.half === top.half && second.firsts !== top.firsts && t.winners.length === 1)
-      notes.push('Pontegyenlőség volt az élen, a győztest az döntötte el, hogy többen tették az 1. helyre.');
-    if (t.winners.length > 1) notes.push('Pont- és 1. helyes szavazat-egyenlőség miatt több közös győztes van.');
+      notes.push('Holtverseny volt az élen, de az nyert, akit többen tettek az 1. helyre.');
+    if (t.winners.length > 1) notes.push('Teljes a holtverseny: a pontok és az 1. helyek száma is egyenlő, ezért közös a győzelem.');
     $('tieNote').textContent = notes.join(' ');
 
     if (!celebrated && !shownDone) { celebrated = true; confetti(w.map(function (o) { return o.color; })); }
@@ -55,7 +55,7 @@
       if (votes.length >= CONFIG.voters) renderDone(votes.slice(0, CONFIG.voters));
       else { shownDone = false; $('title').textContent = 'Összesítő'; renderWaiting(votes.length); }
     }, function () {
-      $('conn').textContent = 'Nincs kapcsolat, újrapróbálom…'; $('conn').className = 'msg error show';
+      $('conn').textContent = 'Nincs net, próbálom újra…'; $('conn').className = 'msg error show';
     });
   }
 
@@ -110,7 +110,7 @@
   wireTools();
 
   if (!Common.configured()) {
-    $('conn').textContent = 'A config.js fájlban még nincs megadva a Firebase adatbázis címe.';
+    $('conn').textContent = 'A config.js-ben még nincs beállítva a Firebase-cím.';
     $('conn').className = 'msg error show';
   } else {
     renderWaiting(0);

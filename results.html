@@ -11,15 +11,17 @@
 <body class="results-page">
 <canvas id="confetti" aria-hidden="true"></canvas>
 <main class="wrap wide" id="app">
+  <div class="garland" aria-hidden="true"></div>
   <header class="head">
+    <p class="kicker">Karácsonyi szavazás</p>
     <h1 id="title">Összesítő</h1>
   </header>
 
   <section id="waiting" class="panel center" hidden>
     <p class="count"><span id="n">0</span>/<span id="total">4</span></p>
-    <p>szavazat érkezett</p>
+    <p>szavazat már megvan</p>
     <div class="dots" id="dots"></div>
-    <p class="help">Az eredmény megjelenik, amint mind a négyen szavaztak.</p>
+    <p class="help">Az eredmény akkor jön, ha mind a négyen szavaztak.</p>
   </section>
 
   <section id="done" hidden>
@@ -30,14 +32,14 @@
 
   <p id="conn" class="msg" role="status" aria-live="polite"></p>
   <div class="tools">
-    <button class="btn" id="qrBtn" type="button">QR-kód mutatása</button>
+    <button class="btn" id="qrBtn" type="button">QR-kód</button>
     <button class="btn danger" id="resetBtn" type="button">Szavazatok törlése</button>
   </div>
   <p class="help"><a href="index.html" id="voteLink">Vissza a szavazáshoz</a></p>
 </main>
 <div class="modal center-modal" id="qrModal" hidden role="dialog" aria-modal="true" aria-label="QR-kód">
   <div class="sheet qrsheet">
-    <h2>Olvasd be a szavazáshoz</h2>
+    <h2>Olvasd be, és szavazz</h2>
     <img src="qr/szavazas-qr.svg" alt="QR-kód a szavazó oldalhoz" class="qrimg">
     <button class="btn" id="qrClose" type="button">Bezárás</button>
   </div>
@@ -45,8 +47,8 @@
 <div class="modal center-modal" id="resetModal" hidden role="dialog" aria-modal="true" aria-labelledby="rTitle">
   <div class="sheet">
     <h2 id="rTitle">Törlöd az összes szavazatot?</h2>
-    <p class="warnText">Ez nem vonható vissza. A szavazás újra nyitott lesz, és mindenki újra szavazhat.</p>
-    <p id="resetErr" class="warnText" hidden>Nem sikerült a törlés (hálózati hiba). Próbáld újra.</p>
+    <p class="warnText">Ezt nem lehet visszacsinálni. Utána újra mindenki szavazhat.</p>
+    <p id="resetErr" class="warnText" hidden>Nem sikerült törölni, próbáld újra.</p>
     <div class="row">
       <button class="btn" id="resetCancel" type="button">Mégse</button>
       <button class="btn danger" id="resetOk" type="button">Igen, törlöm</button>

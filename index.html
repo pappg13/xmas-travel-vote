@@ -10,34 +10,36 @@
 </head>
 <body>
 <main class="wrap" id="app">
+  <div class="garland" aria-hidden="true"></div>
   <header class="head">
+    <p class="kicker">Karácsonyi szavazás</p>
     <h1>Merre menjünk?</h1>
-    <p class="lead">Rangsorold a négy úti célt. Nevet nem kell megadnod, a szavazat névtelen.</p>
+    <p class="lead">Tedd sorba a négy úti célt, a kedvenced kerüljön előre. Nem kell nevet megadni, a szavazat névtelen.</p>
   </header>
 
   <p id="msg" class="msg" role="status" aria-live="polite"></p>
 
   <div id="closed" class="panel" hidden>
     <h2>A szavazás lezárult</h2>
-    <p>Mind a négy szavazat beérkezett.</p>
-    <a class="btn" href="results.html">Az eredmény megtekintése</a>
+    <p>Mind a négy szavazat megvan.</p>
+    <a class="btn" href="results.html">Nézd meg az eredményt</a>
   </div>
 
   <div id="setup" class="panel" hidden>
     <h2>Hiányzó beállítás</h2>
-    <p>A <code>config.js</code> fájlban még nincs megadva a Firebase adatbázis címe.</p>
+    <p>A <code>config.js</code>-ben még nincs beállítva a Firebase-cím.</p>
   </div>
 
   <div id="board" hidden>
     <section class="zone pool" id="pool" data-level="0" aria-label="Még nem besorolt úti célok">
-      <h2 class="zone-title">Még besorolásra vár <span id="poolCount"></span></h2>
+      <h2 class="zone-title">Még nincs helyén <span id="poolCount"></span></h2>
       <div class="slots" id="poolSlots"></div>
     </section>
 
-    <p class="legend"><span>1. hely = legszívesebben</span><span>Egy helyre legfeljebb 2 opció</span></p>
+    <p class="legend"><span>1. hely = a kedvenced</span><span>Egy helyen max. 2 cél</span></p>
     <div id="levels"></div>
 
-    <p class="help">Húzd a kártyát egy helyre, vagy koppints a kártyára, majd a helyre.</p>
+    <p class="help">Húzd a kártyát a helyére, vagy koppints rá, aztán arra a helyre, ahová szánod.</p>
 
     <div id="retry" class="panel warn" hidden>
       <p id="retryText"></p>
@@ -51,12 +53,12 @@
 
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="sheet">
-    <h2 id="mTitle">Biztosan beküldöd?</h2>
+    <h2 id="mTitle">Így küldöd be?</h2>
     <ol class="summary" id="summary"></ol>
-    <p class="warnText">Beküldés után a szavazat nem módosítható.</p>
+    <p class="warnText">Beküldés után már nem lehet módosítani.</p>
     <div class="row">
       <button class="btn" id="mCancel" type="button">Vissza</button>
-      <button class="btn primary" id="mOk" type="button">Igen, beküldöm</button>
+      <button class="btn primary" id="mOk" type="button">Beküldöm</button>
     </div>
   </div>
 </div>

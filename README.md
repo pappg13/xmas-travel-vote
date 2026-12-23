@@ -46,7 +46,7 @@ Az adatbázis hitelesítés nélkül működik, ezért baráti szavazáshoz megf
 
 ## 5. Szavazatok törlése (próba után, vagy újraindításhoz)
 
-Az összesítő oldal alján (`results.html`) van egy **Szavazatok törlése** gomb. Megerősítés után törli az összes szavazatot, a szavazás újra nyitott lesz, és az eddig szavazó telefonok is újra szavazhatnak (az oldal látja, hogy az adatbázisban már nincs az azonosítójuk). Mellette a **QR-kód mutatása** gomb a szavazó oldal QR-kódját jeleníti meg nagyban.
+Az összesítő oldal alján (`results.html`) van egy **Szavazatok törlése** gomb. Megerősítés után törli az összes szavazatot, a szavazás újra nyitott lesz, és az eddig szavazó telefonok is újra szavazhatnak (az oldal látja, hogy az adatbázisban már nincs az azonosítójuk). Mellette a **QR-kód** gomb a szavazó oldal QR-kódját jeleníti meg nagyban.
 
 A törlés **védelem nélküli** (szándékosan, a baráti használat miatt): aki ismeri a linket, bárki törölheti a szavazatokat, akár az eredmény megjelenése után is. Ha ezt nem szeretnéd, a `tools/gen-rules.js`-ben a `votes` szintű `'.write'` sort és a `$slot` szabály törlési ágát el kell távolítani, majd újragenerálni a szabályokat. Ekkor a törlés csak a Firebase-konzolból megy: Realtime Database → Adatok → a `votes` sor fölött a **×** ikon.
 

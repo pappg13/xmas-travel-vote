@@ -30,17 +30,17 @@
   function render() {
     var pool = unplaced();
     $('poolSlots').innerHTML = pool.map(cardHtml).join('') ||
-      '<p class="pool-empty">Minden úti cél a helyén van. Ellenőrizd, majd küldd be.</p>';
+      '<p class="pool-empty">Mind a négy a helyén van. Mehet?</p>';
     $('poolCount').textContent = pool.length ? '(' + pool.length + ')' : '';
 
     var html = '';
     for (var l = 1; l <= N; l++) {
       var items = inLevel(l), full = items.length >= PER;
       var cells = items.map(cardHtml).join('');
-      for (var k = items.length; k < PER; k++) cells += '<div class="ph">üres</div>';
+      for (var k = items.length; k < PER; k++) cells += '<div class="ph">szabad</div>';
       html += '<section class="zone level' + (full ? ' full' : '') + '" data-level="' + l + '" aria-label="' + l + '. hely">' +
         '<div class="level-head"><span class="badge b' + l + '">' + l + '.</span><span class="lname">hely</span>' +
-        '<span class="cap">' + (full ? 'megtelt' : items.length + '/' + PER) + '</span></div>' +
+        '<span class="cap">' + (full ? 'tele' : items.length + '/' + PER) + '</span></div>' +
         '<div class="slots">' + cells + '</div></section>';
     }
     $('levels').innerHTML = html;
@@ -48,9 +48,9 @@
 
     var left = pool.length;
     $('submit').disabled = left > 0 || sending;
-    $('submitHelp').textContent = left > 0 ? 'Még ' + left + ' úti cél vár besorolásra.' : '';
+    $('submitHelp').textContent = left > 0 ? 'Még ' + left + ' hiányzik.' : '';
     if (selected) {
-      setMsg('Kiválasztva: ' + optById(selected).name + '. Koppints arra a helyre, ahová tennéd.', 'info');
+      setMsg(optById(selected).name + ' kiválasztva. Koppints arra a helyre, ahová szánod.', 'info');
     } else if ($('msg').classList.contains('info')) setMsg('');
     saveDraft();
   }
@@ -75,7 +75,7 @@
     if (level > 0 && inLevel(level, id).length >= PER) {
       var z = document.querySelector('.level[data-level="' + level + '"]');
       if (z) { z.classList.remove('shake'); void z.offsetWidth; z.classList.add('shake'); }
-      setMsg('A(z) ' + level + '. hely megtelt: egy helyre legfeljebb ' + PER + ' úti cél kerülhet. Válassz másik helyet, vagy vegyél le egy kártyát onnan.', 'error');
+      setMsg((level === 1 ? 'Az ' : 'A ') + level + '. hely tele van, kettőnél több nem fér ide. Válassz másikat, vagy vedd le innen az egyiket.', 'error');
       if (navigator.vibrate) navigator.vibrate(60);
       return false;
     }
@@ -218,7 +218,7 @@
     Common.set(Common.KEY_PENDING, ranking);
     $('retry').hidden = true;
     $('submit').textContent = 'Küldés…';
-    setMsg('Küldés folyamatban…', 'info');
+    setMsg('Küldöm…', 'info');
     render();
     attempt(ranking).then(function (res) {
       if (res === 'ok') { markVoted(); goResults(); return; }
@@ -231,7 +231,7 @@
       sending = false;
       $('submit').textContent = 'Beküldés';
       setMsg('');
-      $('retryText').textContent = 'Nem sikerült elküldeni (hálózati hiba). A sorrended megmaradt, nem veszett el. Ellenőrizd a kapcsolatot, és próbáld újra. Ha közben mégis megérkezett, nem jön létre második szavazat.';
+      $('retryText').textContent = 'Nem ment át a szavazat, valószínűleg elakadt a net. A sorrended megvan, próbáld újra. Ha közben mégis átment, nem lesz belőle két szavazat.';
       $('retry').hidden = false;
       render();
     });
@@ -265,13 +265,13 @@
       if (p && Scoring.isValidRanking(p, N)) { // korábbi, félbemaradt beküldés
         OPTS.forEach(function (o, i) { placement[o.id] = +p.charAt(i); });
         render();
-        $('retryText').textContent = 'Egy korábbi beküldés nem fejeződött be. A sorrended megvan, küldheted újra.';
+        $('retryText').textContent = 'Az előző beküldés félbemaradt. A sorrended megvan, küldd el újra.';
         $('retry').hidden = false;
       }
     }, function () {
       if (Common.get(Common.KEY_VOTED)) { goResults(); return; }
       showBoard();
-      setMsg('Nincs kapcsolat az adatbázissal. Rendezhetsz, a beküldésnél újra próbálkozunk.', 'error');
+      setMsg('Most nincs kapcsolat. Rendezgethetsz, a beküldésnél újra próbálkozunk.', 'error');
     });
   }
 
