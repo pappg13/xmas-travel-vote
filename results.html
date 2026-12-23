@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#dff2e9">
+  <title>Összesítő</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="results-page">
+<canvas id="confetti" aria-hidden="true"></canvas>
+<main class="wrap wide" id="app">
+  <header class="head">
+    <h1 id="title">Összesítő</h1>
+  </header>
+
+  <section id="waiting" class="panel center" hidden>
+    <p class="count"><span id="n">0</span>/<span id="total">4</span></p>
+    <p>szavazat érkezett</p>
+    <div class="dots" id="dots"></div>
+    <p class="help">Az eredmény megjelenik, amint mind a négyen szavaztak.</p>
+  </section>
+
+  <section id="done" hidden>
+    <div class="winner" id="winner" aria-live="polite"></div>
+    <ol class="ranking" id="ranking"></ol>
+    <p class="help" id="tieNote"></p>
+  </section>
+
+  <p id="conn" class="msg" role="status" aria-live="polite"></p>
+  <p class="help"><a href="index.html" id="voteLink">Vissza a szavazáshoz</a></p>
+</main>
+<script src="config.js"></script>
+<script src="scoring.js"></script>
+<script src="common.js"></script>
+<script src="results.js"></script>
+</body>
+</html>

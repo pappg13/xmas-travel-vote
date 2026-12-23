@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#dff2e9">
+  <title>Szavazás</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap" id="app">
+  <header class="head">
+    <h1>Merre menjünk?</h1>
+    <p class="lead">Rangsorold a négy úti célt. Nevet nem kell megadnod, a szavazat névtelen.</p>
+  </header>
+
+  <p id="msg" class="msg" role="status" aria-live="polite"></p>
+
+  <div id="closed" class="panel" hidden>
+    <h2>A szavazás lezárult</h2>
+    <p>Mind a négy szavazat beérkezett.</p>
+    <a class="btn" href="results.html">Az eredmény megtekintése</a>
+  </div>
+
+  <div id="setup" class="panel" hidden>
+    <h2>Hiányzó beállítás</h2>
+    <p>A <code>config.js</code> fájlban még nincs megadva a Firebase adatbázis címe.</p>
+  </div>
+
+  <div id="board" hidden>
+    <section class="zone pool" id="pool" data-level="0" aria-label="Még nem besorolt úti célok">
+      <h2 class="zone-title">Még besorolásra vár <span id="poolCount"></span></h2>
+      <div class="slots" id="poolSlots"></div>
+    </section>
+
+    <p class="legend"><span>1. hely = legszívesebben</span><span>Egy helyre legfeljebb 2 opció</span></p>
+    <div id="levels"></div>
+
+    <p class="help">Húzd a kártyát egy helyre, vagy koppints a kártyára, majd a helyre.</p>
+
+    <div id="retry" class="panel warn" hidden>
+      <p id="retryText"></p>
+      <button class="btn" id="retryBtn" type="button">Újrapróbálom</button>
+    </div>
+
+    <button class="btn primary" id="submit" type="button" disabled>Beküldés</button>
+    <p class="help" id="submitHelp"></p>
+  </div>
+</main>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="sheet">
+    <h2 id="mTitle">Biztosan beküldöd?</h2>
+    <ol class="summary" id="summary"></ol>
+    <p class="warnText">Beküldés után a szavazat nem módosítható.</p>
+    <div class="row">
+      <button class="btn" id="mCancel" type="button">Vissza</button>
+      <button class="btn primary" id="mOk" type="button">Igen, beküldöm</button>
+    </div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="scoring.js"></script>
+<script src="common.js"></script>
+<script src="vote.js"></script>
+</body>
+</html>

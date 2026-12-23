@@ -1,0 +1,8 @@
+{
+  "name": "xmas-travel-vote",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/scoring.test.js",
+    "rules": "node tools/gen-rules.js"
+  }
+}
