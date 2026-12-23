@@ -18,7 +18,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   return {
     voters: 4,
-    databaseURL: 'https://IDE-JON-A-FIREBASE-URL.firebasedatabase.app',
+    databaseURL: 'https://xmas-travel-vote-default-rtdb.europe-west1.firebasedatabase.app',
     options: [
       { id: 'innsbruck', name: 'Innsbruck',      color: '#a9cfe8', light: '#e2eff8' },
       { id: 'sevilla',   name: 'Sevilla',        color: '#f6bd9d', light: '#fde7da' },
