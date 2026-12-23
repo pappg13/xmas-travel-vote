@@ -28,7 +28,7 @@ Nem kell a Firebase-hitelesítés, az App Check, a Hosting vagy a Firebase SDK. 
 
 * Az első szavazat előtt a böngésző véletlen azonosítót generál (`localStorage`). Ez korlátozza, hogy egy telefonról csak egy szavazat menjen be. Az azonosító a szavazat mellett az adatbázisban is ott van (a `t` mező): ez nem név, nem időpont, nem eszközadat, csak egy véletlen szöveg. Azért kell, hogy hálózati hibánál az újraküldés ne hozzon létre második szavazatot: minden kísérlet előtt megnézzük, szerepel-e már ez az azonosító.
 * Az adatbázisban négy hely van: `votes/s1` … `votes/s4`. A beküldés sorban próbálja elfoglalni a helyeket. A szabály csak üres helyre enged írni, ezért két egyszerre érkező szavazat nem írja felül egymást, a második a következő szabad helyet kapja. A négy hely betelte után a szavazás lezárul. (Ez egy szerveroldali, atomi „csak ha üres” írás, a hagyományos tranzakcióval egyenértékű.)
-* A szabály csak érvényes sorrendet enged (egy 4 jegyű szöveg, szintenként legfeljebb 2 opció, hézagmentes szintek). A leadott szavazatot nem lehet felülírni vagy törölni.
+* A szabály csak érvényes sorrendet enged (egy 4 jegyű szöveg, szintenként legfeljebb 2 opció, hézagmentes szintek). A leadott szavazatot nem lehet felülírni. Törölni lehet (lásd az 5. fejezetet).
 * Pontozás: 4-3-2-1 pont a helyekért, azonos szinten az átlag. Pontegyenlőségnél az nyer, akit többen tettek az 1. szintre; ha ez is egyenlő, közös győztes.
 * Az opciók `id`-ja állandó; a `name` bármikor átírható (akár szavazás közben is). **Ne rendezd át az opciókat a `config.js`-ben**, mert a szavazat a sorrend alapján tárolja a szinteket.
 * Ha a `voters` vagy az opciók számát módosítod: `node tools/gen-rules.js`, majd az új szabályokat másold be a konzolba.
@@ -38,6 +38,7 @@ Nem kell a Firebase-hitelesítés, az App Check, a Hosting vagy a Firebase SDK. 
 Az adatbázis hitelesítés nélkül működik, ezért baráti szavazáshoz megfelelő, de nem biztonságos rendszer:
 
 * **Újra lehet szavazni másik böngészőből** (vagy privát ablakból, vagy ha a böngészőadatokat töröd): az „egy telefon, egy szavazat” csak a böngészőben tárolt azonosítón múlik, a szerver ezt nem tudja kikényszeríteni. Aki ismeri az adatbázis címét, parancssorból is írhat érvényes szavazatot, amíg van szabad hely.
+* **Bárki törölheti a szavazatokat** a linket ismerve (összesítő gomb vagy közvetlen API-hívás), lásd az 5. fejezetet.
 * **A szavazatok olvashatók**: a cím ismeretében bárki lekérheti a `/votes.json` tartalmát, így az egyéni (névtelen) sorrendeket is, a lezárás előtt is. Az oldal csak a darabszámot, majd az összesítést mutatja, de ez nem titokvédelem.
 * **A repó és az oldal nyilvános**, a `config.js` az úti célok nevét is tartalmazza. A `noindex` jelölés csak a keresőkből tartja ki, a linket ismerők látják. Az Firebase API-kulcs nem szükséges, az adatbázis-cím nem titok.
 * Az első négy érvényes szavazat számít. Egy illetéktelen is elfoglalhat helyet, ezért az eredményt a négy baráttal együtt érdemes nézni.
@@ -45,11 +46,9 @@ Az adatbázis hitelesítés nélkül működik, ezért baráti szavazáshoz megf
 
 ## 5. Szavazatok törlése (próba után, vagy újraindításhoz)
 
-1. Firebase-konzol → Realtime Database → **Adatok** fül.
-2. Vidd az egeret a `votes` csomópont fölé, kattints a **×** (Törlés) ikonra, és erősítsd meg. (Vagy nyisd meg a `votes`-t, és az `s1`–`s4` helyeket egyenként töröld.)
-3. Kész: a szavazás újra nyitott. Az eddig szavazó telefonok az oldalt megnyitva automatikusan újra szavazhatnak (az oldal látja, hogy az adatbázisban már nincs az azonosítójuk). Az összesítő magától „0/4”-re vált.
+Az összesítő oldal alján (`results.html`) van egy **Szavazatok törlése** gomb. Megerősítés után törli az összes szavazatot, a szavazás újra nyitott lesz, és az eddig szavazó telefonok is újra szavazhatnak (az oldal látja, hogy az adatbázisban már nincs az azonosítójuk). Mellette a **QR-kód mutatása** gomb a szavazó oldal QR-kódját jeleníti meg nagyban.
 
-A konzolból törölni a szabályok ellenére is lehet, mert a konzol rendszergazdai jogot használ.
+A törlés **védelem nélküli** (szándékosan, a baráti használat miatt): aki ismeri a linket, bárki törölheti a szavazatokat, akár az eredmény megjelenése után is. Ha ezt nem szeretnéd, a `tools/gen-rules.js`-ben a `votes` szintű `'.write'` sort és a `$slot` szabály törlési ágát el kell távolítani, majd újragenerálni a szabályokat. Ekkor a törlés csak a Firebase-konzolból megy: Realtime Database → Adatok → a `votes` sor fölött a **×** ikon.
 
 ## Fejlesztés
 

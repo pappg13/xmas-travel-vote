@@ -29,8 +29,30 @@
   </section>
 
   <p id="conn" class="msg" role="status" aria-live="polite"></p>
+  <div class="tools">
+    <button class="btn" id="qrBtn" type="button">QR-kód mutatása</button>
+    <button class="btn danger" id="resetBtn" type="button">Szavazatok törlése</button>
+  </div>
   <p class="help"><a href="index.html" id="voteLink">Vissza a szavazáshoz</a></p>
 </main>
+<div class="modal center-modal" id="qrModal" hidden role="dialog" aria-modal="true" aria-label="QR-kód">
+  <div class="sheet qrsheet">
+    <h2>Olvasd be a szavazáshoz</h2>
+    <img src="qr/szavazas-qr.svg" alt="QR-kód a szavazó oldalhoz" class="qrimg">
+    <button class="btn" id="qrClose" type="button">Bezárás</button>
+  </div>
+</div>
+<div class="modal center-modal" id="resetModal" hidden role="dialog" aria-modal="true" aria-labelledby="rTitle">
+  <div class="sheet">
+    <h2 id="rTitle">Törlöd az összes szavazatot?</h2>
+    <p class="warnText">Ez nem vonható vissza. A szavazás újra nyitott lesz, és mindenki újra szavazhat.</p>
+    <p id="resetErr" class="warnText" hidden>Nem sikerült a törlés (hálózati hiba). Próbáld újra.</p>
+    <div class="row">
+      <button class="btn" id="resetCancel" type="button">Mégse</button>
+      <button class="btn danger" id="resetOk" type="button">Igen, törlöm</button>
+    </div>
+  </div>
+</div>
 <script src="config.js"></script>
 <script src="scoring.js"></script>
 <script src="common.js"></script>

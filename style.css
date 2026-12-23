@@ -124,3 +124,13 @@ code { background: rgba(255,255,255,.7); padding: 1px 6px; border-radius: 6px; }
 .results-page .wrap { padding-top: 30px; }
 @media (min-width: 900px) { body.results-page { font-size: 20px; } .results-page .wrap.wide { max-width: 860px; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+.tools { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 26px 0 6px; }
+.tools .btn { min-height: 48px; font-size: 1rem; background: rgba(255,255,255,.7); }
+.btn.danger { background: var(--rose); }
+.tools .btn.danger { background: rgba(241,179,192,.55); }
+.center-modal { align-items: center; padding: 16px; }
+.center-modal .sheet { border-radius: 24px; }
+.qrsheet { text-align: center; max-width: 440px; }
+.qrimg { width: 100%; max-width: 360px; height: auto; border-radius: 14px; margin: 14px auto; display: block; background: #fff; }
+.results-page .tools { margin-top: 36px; }

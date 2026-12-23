@@ -55,6 +55,15 @@
     }, function (e) { to.done(); throw e; });
   }
 
+  // Az összes szavazat törlése (teszteléshez). Hálózati hibánál kivételt dob.
+  function deleteAllVotes() {
+    var to = timeout(10000);
+    return fetch(dbBase() + '/votes.json', { method: 'DELETE', signal: to.signal }).then(function (res) {
+      to.done();
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+    }, function (e) { to.done(); throw e; });
+  }
+
   function slots() {
     var a = [];
     for (var i = 1; i <= CONFIG.voters; i++) a.push('s' + i);
@@ -73,7 +82,7 @@
 
   window.Common = {
     get: get, set: set, del: del, voterId: voterId, configured: configured,
-    getVotes: getVotes, claimSlot: claimSlot, slots: slots, validVotes: validVotes, isMine: isMine,
+    getVotes: getVotes, deleteAllVotes: deleteAllVotes, claimSlot: claimSlot, slots: slots, validVotes: validVotes, isMine: isMine,
     KEY_VOTED: KEY_VOTED, KEY_DRAFT: KEY_DRAFT, KEY_PENDING: KEY_PENDING,
     reducedMotion: function () { return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; }
   };

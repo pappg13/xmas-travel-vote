@@ -87,6 +87,28 @@
     })(start);
   }
 
+  function wireTools() {
+    var qr = $('qrModal'), rs = $('resetModal');
+    $('qrBtn').addEventListener('click', function () { qr.hidden = false; });
+    $('qrClose').addEventListener('click', function () { qr.hidden = true; });
+    $('resetBtn').addEventListener('click', function () { $('resetErr').hidden = true; rs.hidden = false; });
+    $('resetCancel').addEventListener('click', function () { rs.hidden = true; });
+    [qr, rs].forEach(function (m) {
+      m.addEventListener('click', function (e) { if (e.target === m) m.hidden = true; });
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { qr.hidden = true; rs.hidden = true; } });
+    $('resetOk').addEventListener('click', function () {
+      var b = $('resetOk'); b.disabled = true;
+      Common.deleteAllVotes().then(function () {
+        b.disabled = false; rs.hidden = true;
+        Common.del(Common.KEY_VOTED); Common.del(Common.KEY_PENDING); Common.del(Common.KEY_DRAFT);
+        celebrated = false; shownDone = false;
+        tick();
+      }, function () { b.disabled = false; $('resetErr').hidden = false; });
+    });
+  }
+  wireTools();
+
   if (!Common.configured()) {
     $('conn').textContent = 'A config.js fájlban még nincs megadva a Firebase adatbázis címe.';
     $('conn').className = 'msg error show';

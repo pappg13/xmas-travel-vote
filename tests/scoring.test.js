@@ -101,3 +101,11 @@ test('biztonsági szabály-generátor ugyanazt az érvényes halmazt tartalmazza
   const re = rules.rules.votes.$slot.r['.validate'].match(/\/\^\((.*)\)\$\//)[1].split('|');
   assert.deepEqual(re.sort(), S.allValidRankings(4).sort());
 });
+
+test('szabályok: törlés engedélyezett, felülírás nem', () => {
+  const r = require('../database.rules.json').rules.votes;
+  assert.equal(r['.write'], '!newData.exists()');
+  const w = r.$slot['.write'];
+  assert.ok(w.includes('(!data.exists() && newData.exists())'));
+  assert.ok(w.includes('(data.exists() && !newData.exists())'));
+});

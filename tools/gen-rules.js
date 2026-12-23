@@ -16,10 +16,12 @@ const rules = {
     '.write': false,
     votes: {
       '.read': true,
+      // Az összes szavazat egyben törölhető (az összesítő "Szavazatok törlése" gombja).
+      '.write': '!newData.exists()',
       $slot: {
-        // Csak a megadott szavazati helyek, és csak üres helyre lehet írni:
-        // felülírni és törölni nem lehet (a törlés a konzolból megy).
-        '.write': `(${slotCheck}) && !data.exists() && newData.exists()`,
+        // Csak a megadott szavazati helyek. Üres helyre lehet írni, meglévőt
+        // felülírni nem, csak törölni (a törlést az összesítő gombja használja).
+        '.write': `(${slotCheck}) && ((!data.exists() && newData.exists()) || (data.exists() && !newData.exists()))`,
         '.validate': "newData.hasChildren(['r', 't'])",
         r: { '.validate': `newData.isString() && newData.val().matches(/^(${rankings.join('|')})$/)` },
         t: { '.validate': "newData.isString() && newData.val().matches(/^[A-Za-z0-9_-]{16,64}$/)" },
