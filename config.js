@@ -23,7 +23,7 @@
       { id: 'innsbruck', name: 'Innsbruck',      color: '#a9cfe8', light: '#e2eff8' },
       { id: 'sevilla',   name: 'Sevilla',        color: '#f6bd9d', light: '#fde7da' },
       { id: 'alicante',  name: 'Alicante',       color: '#a3d9c0', light: '#dff2e9' },
-      { id: 'luca',      name: 'Luca opciója',   color: '#c6b8e6', light: '#ebe6f6' }
+      { id: 'luca',      name: 'Bergen',         color: '#c6b8e6', light: '#ebe6f6' }
     ]
   };
 });
